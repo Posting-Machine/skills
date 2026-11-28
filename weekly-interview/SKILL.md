@@ -43,6 +43,15 @@ If `list_interview_questions` isn't available, tell the user to reconnect Postin
 - **Confirm material from other conversations.** If you found something there, ask about it in the interview. Only what the user confirms here gets saved.
 - **Check anything confidential.** If the user names a customer or a deal, or says anything that sounds confidential, ask whether it's okay to save and whether it can be used publicly.
 
+### Voice
+
+In the user's first interview (`recentInterviews` is empty), mention they can answer by voice if their assistant supports it.
+
+- Keep spoken questions short.
+- Save turns from the conversation's transcript, keeping the user's original wording. Confirm names, numbers and anything sensitive before saving.
+- Do step 3's recap and step 4's save in text. If the Posting Machine tools don't work in voice mode, ask the user to leave voice mode and continue in the same conversation.
+- If part of the transcript is missing, ask the user to restate it in text. Never fill in missing turns.
+
 ## 3. Close and confirm
 
 When the interview is done:
