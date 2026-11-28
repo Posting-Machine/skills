@@ -35,9 +35,9 @@ Work out which of these the user wants:
 
 ### Engagers
 
-Use `list_customer_post_engagers` only when it adds something: the user asks who engaged, or you want notable comments on a top post.
+Use `list_post_engagers` only when it adds something: the user asks who engaged, or you want notable comments on a top post.
 
-- Pass `since` set to the window's start date, `kind: "comment"` to find comments worth quoting, and `limit: 200`. Follow `nextCursor` until `isDone`, but stop after 3 pages and say the list is partial if you stopped early.
+- Pass `since` set to the window's start date, `kind: "comment"` to find comments worth quoting, and `limit: 200`. `since` filters on `capturedAt`, the time Posting Machine stored the engagement, not when it happened. The first capture of an older post stores its older engagements with a fresh `capturedAt`, so don't say a returned engagement happened within the period. Check `commentTime` for when a comment was made. Reactions have no timestamp. Follow `nextCursor` until `isDone`, but stop after 3 pages and say the list is partial if you stopped early.
 - Summary posts don't carry a social id. Match engager rows to a post by comparing their `postUrl` to the post's `linkedinPostUrl`. Fall back to comparing their `postedAt`, an ISO date string, with the post's `publishedAt`, in epoch milliseconds. Once you've matched a post, pass its `postSocialId` to list only that post's engagers. Rows with `sampled: true` are LinkedIn's top reactors and commenters only, not everyone, so describe them that way. If `capture` shows roster capture is off, say the full list isn't collected rather than calling it empty.
 
 ## 3. Read the numbers honestly

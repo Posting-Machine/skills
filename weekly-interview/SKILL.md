@@ -14,6 +14,7 @@ If the user only wants to set up the weekly schedule, follow [scheduling.md](sch
 Use the Posting Machine tools to see where things stand. Don't read the results back to the user as a report. Use them to pick sharper questions.
 
 - `list_interview_questions`: start here and follow the `guidelines` it returns. It also gives you:
+  - `interviewConfig`: `targetDurationMinutes` and `targetQuestions` set the interview's length and number of primary questions. If it's missing, use 5 minutes and 3 primary questions.
   - `knownContext`: what Posting Machine already knows about the user and their company. Don't ask for anything that's already there.
   - `contextGapQuestions`: material the team needed for the user's posts and couldn't find. A gap with `high` priority is worth asking about this week.
   - `questionBank`: question templates with `lastAskedAt`. Prefer templates the user hasn't been asked recently, unless there's a fresh story.
@@ -29,9 +30,9 @@ Use the Posting Machine tools to see where things stand. Don't read the results 
 
 If `list_interview_questions` isn't available, tell the user to reconnect Posting Machine in their assistant's settings, then carry on with the rest. If any other tool fails, carry on with the interview anyway.
 
-## 2. Interview (10–15 minutes)
+## 2. Interview
 
-- **Pace.** Ask one question at a time and wait for the answer. Pick 2–4 main questions and follow up on the promising answers, about 6–8 questions in all. Stop earlier if the user says they're done.
+- **Pace.** Ask one question at a time and wait for the answer. Aim for `targetQuestions` primary questions in about `targetDurationMinutes`. These are targets, not limits: follow up when an answer is heading toward a specific story worth posting about. Stop earlier if the user says they're done.
 - **Personalize.** If you know something from step 1 or from your conversations, ask about it directly instead of asking a generic question. For example: "You mentioned choosing onboarding over integrations — what did you decide not to build?"
 - **Get specifics.** Follow up on who, when, what exactly was said, what the number was and what changed. A specific story beats a general opinion.
 - **Use the user's words.** Don't summarise their answers back after each one, and don't suggest answers.
@@ -55,7 +56,7 @@ When the interview is done:
 1. Call `submit_interview` once with:
    - `interviewId`: `weekly-interview-YYYY-MM-DD`, using today's date in the user's time zone. Reusing it on the same day replaces that day's interview.
    - `title`: `Weekly interview – <date>`
-   - `questions`: each main question exactly as you asked it, with its origin:
+   - `questions`: each primary question exactly as you asked it, with its origin:
      - `bank` plus the `templateId`
      - `gap` plus the `gapId`
      - `agent` for your own questions, including the weekly angles
